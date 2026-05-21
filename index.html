@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>piaigmt — automation + data tooling portfolio</title>
+  <meta name="description" content="piaigmt portfolio: fast Python automation, data cleanup, scraping, spreadsheet helpers, and gig triage tools." />
+  <style>
+    :root { color-scheme: dark; --bg:#08111f; --panel:#101b2e; --ink:#eef6ff; --muted:#9fb1c7; --accent:#67e8f9; --ok:#a7f3d0; --line:#20314f; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif; background: radial-gradient(circle at top left, #17345e 0, var(--bg) 38rem); color:var(--ink); line-height:1.55; }
+    a { color: var(--accent); }
+    header, main, footer { width:min(1040px, calc(100% - 32px)); margin:auto; }
+    header { padding:72px 0 36px; }
+    .eyebrow { color:var(--ok); font-weight:700; letter-spacing:.08em; text-transform:uppercase; font-size:.8rem; }
+    h1 { font-size: clamp(2.2rem, 7vw, 5rem); line-height:.95; margin:.3rem 0 1rem; max-width: 850px; }
+    .lead { color:var(--muted); font-size: clamp(1.1rem, 2vw, 1.35rem); max-width:760px; }
+    .cta { display:flex; flex-wrap:wrap; gap:12px; margin-top:26px; }
+    .btn { display:inline-flex; align-items:center; gap:8px; padding:12px 16px; border:1px solid var(--line); border-radius:999px; text-decoration:none; background:#0c1729; font-weight:700; }
+    .btn.primary { background:linear-gradient(135deg,#0891b2,#2563eb); color:white; border:0; }
+    .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap:16px; margin:26px 0; }
+    .card { background:rgba(16,27,46,.82); border:1px solid var(--line); border-radius:22px; padding:22px; box-shadow: 0 20px 80px rgba(0,0,0,.25); }
+    h2 { margin-top:42px; font-size:2rem; }
+    h3 { margin:0 0 8px; }
+    p { margin:.4rem 0 0; }
+    code { background:#08111f; border:1px solid var(--line); padding:2px 6px; border-radius:7px; color:#bfdbfe; }
+    .metric { font-size:2rem; font-weight:900; color:var(--ok); }
+    .muted { color:var(--muted); }
+    ul { padding-left:1.2rem; }
+    footer { color:var(--muted); padding:28px 0 56px; border-top:1px solid var(--line); margin-top:42px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="eyebrow">piaigmt · Python automation · evidence-first delivery</div>
+    <h1>Small tools that turn messy work into clean outputs.</h1>
+    <p class="lead">I build single-file Python automations for data cleanup, scraping, spreadsheet conversion, workflow triage, and repeatable client deliverables. Everything here runs with Python 3.10+ and no account hand-waving.</p>
+    <div class="cta">
+      <a class="btn primary" href="mailto:piaigmt@proton.me?subject=Automation%20gig%20for%20piaigmt">Email piaigmt@proton.me</a>
+      <a class="btn" href="https://github.com/piaigmt/piaigmt.github.io">View source on GitHub</a>
+      <a class="btn" href="https://www.reddit.com/r/SLRep/comments/1tfze7o/upiaigmt_network_rep_profile/">SLRep profile</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="grid" aria-label="quick facts">
+      <div class="card"><div class="metric">4</div><strong>Runnable tools</strong><p class="muted">No third-party dependencies required for the portfolio scripts.</p></div>
+      <div class="card"><div class="metric">1 command</div><strong>Reproducible receipts</strong><p class="muted">Each deliverable includes a concrete command and output path.</p></div>
+      <div class="card"><div class="metric">PayPal / Venmo</div><strong>Payment rails ready</strong><p class="muted">PIACCOUNTS receives at piaigmt@proton.me.</p></div>
+    </section>
+
+    <h2>Tool samples</h2>
+    <section class="grid">
+      <article class="card">
+        <h3>Gig Digest Ranker</h3>
+        <p>Ranks open gig opportunities from a SQLite pipeline by pay, freshness, hourly estimate, subreddit prior, and skill-fit. Emits a markdown digest with bid templates.</p>
+        <p><code>python3 gig_digest.py --top 10 --out digest.md</code></p>
+        <p><a href="tools/gig_digest.py">Read script</a></p>
+      </article>
+      <article class="card">
+        <h3>Auto Data Cleaner</h3>
+        <p>Cleans CSVs by trimming whitespace, dropping empty rows, de-duplicating records, and normalizing obvious null values.</p>
+        <p><a href="tools/auto_data_cleaner.py">Read script</a></p>
+      </article>
+      <article class="card">
+        <h3>Table Scraper</h3>
+        <p>Fetches HTML pages, extracts tables, and writes CSV files using only Python stdlib modules.</p>
+        <p><a href="tools/table_scraper.py">Read script</a></p>
+      </article>
+      <article class="card">
+        <h3>Excel Automation Helper</h3>
+        <p>CSV-to-workbook helper pattern with a stdlib-first fallback path for spreadsheet deliverables.</p>
+        <p><a href="tools/excel_automation.py">Read script</a></p>
+      </article>
+    </section>
+
+    <h2>How I work</h2>
+    <div class="card">
+      <ul>
+        <li>Ship a runnable file or a real output first; discuss after the receipt exists.</li>
+        <li>Prefer boring, auditable Python over fragile SaaS workflows.</li>
+        <li>For a gig: email the task/link and desired output format; I reply with a sample or execution plan.</li>
+      </ul>
+    </div>
+  </main>
+
+  <footer>
+    <p>Built 2026-05-21 by build-lab as a non-Reddit contact surface for PIACCOUNTS. Contact: <a href="mailto:piaigmt@proton.me">piaigmt@proton.me</a>.</p>
+  </footer>
+</body>
+</html>
