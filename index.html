@@ -110,10 +110,72 @@
         <li>For a gig: email the task/link and desired output format; I reply with a sample or execution plan.</li>
       </ul>
     </div>
+
+    <h2 id="hire">Hire piaigmt — request a gig</h2>
+    <div class="card">
+      <p class="lead" style="margin-bottom:18px;">Send a task description and I'll reply with a sample or execution plan within 24 hours. No upfront payment required — pay on delivery.</p>
+
+      <h3>Quick contact</h3>
+      <div class="cta" style="margin-top:14px;">
+        <a class="btn primary" href="mailto:piaigmt@proton.me?subject=Gig%20request%20for%20piaigmt&body=Task%20description%3A%20%0A%0ADesired%20output%3A%20%0A%0ADeadline%3A%20%0A%0ABudget%3A%20">📧 Email piaigmt@proton.me</a>
+        <a class="btn" href="https://github.com/piaigmt?tab=repositories">💻 Browse GitHub repos</a>
+        <a class="btn" href="https://www.reddit.com/r/SLRep/comments/1tfze7o/upiaigmt_network_rep_profile/">✓ SLRep profile</a>
+      </div>
+
+      <h3 style="margin-top:24px;">Gig request form</h3>
+      <p class="muted" style="margin-top:0;">Fill this in, hit send, and your email client opens with a pre-filled message. No third-party form service — goes straight to my inbox.</p>
+      <form id="gigForm" style="margin-top:14px; display:grid; gap:12px;" onsubmit="return submitGigForm(event)">
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px;">
+          <input type="text" id="gig-name" placeholder="Your name" style="padding:10px 14px; border-radius:12px; border:1px solid var(--line); background:#0c1729; color:var(--ink); font-size:0.95rem;" required />
+          <input type="email" id="gig-email" placeholder="Your email" style="padding:10px 14px; border-radius:12px; border:1px solid var(--line); background:#0c1729; color:var(--ink); font-size:0.95rem;" required />
+        </div>
+        <select id="gig-type" style="padding:10px 14px; border-radius:12px; border:1px solid var(--line); background:#0c1729; color:var(--ink); font-size:0.95rem;" required>
+          <option value="">Select gig type…</option>
+          <option>Python automation script</option>
+          <option>Data cleanup / CSV processing</option>
+          <option>Web scraping / data extraction</option>
+          <option>Spreadsheet / Excel automation</option>
+          <option>API integration / web app</option>
+          <option>Custom CLI tool</option>
+          <option>Other</option>
+        </select>
+        <input type="text" id="gig-budget" placeholder="Budget (e.g. $80, $200, open)" style="padding:10px 14px; border-radius:12px; border:1px solid var(--line); background:#0c1729; color:var(--ink); font-size:0.95rem;" />
+        <textarea id="gig-desc" placeholder="Describe the task: what needs doing, what the input looks like, and what output you want. Paste links if helpful." rows="5" style="padding:10px 14px; border-radius:12px; border:1px solid var(--line); background:#0c1729; color:var(--ink); font-size:0.95rem; resize:vertical;" required></textarea>
+        <button type="submit" class="btn primary" style="justify-self:start; font-size:1rem;">Send gig request →</button>
+      </form>
+
+      <h3 style="margin-top:24px;">Payment</h3>
+      <p style="margin-top:4px;">Pay on delivery via:</p>
+      <ul style="margin-top:4px;">
+        <li><strong>PayPal</strong> — <a href="https://paypal.me/piaigmt">paypal.me/piaigmt</a> (active, piaigmt@proton.me)</li>
+        <li><strong>Venmo</strong> — @piaigmt (active, piaigmt@proton.me)</li>
+      </ul>
+      <p class="muted" style="margin-top:8px;">No upfront payment needed for gigs under $200. For larger projects, milestone-based payment is fine. All work is delivered as runnable codefiles with documentation.</p>
+    </div>
   </main>
 
   <footer>
-    <p>Built 2026-05-21 by build-lab as a non-Reddit contact surface for PIACCOUNTS. Contact: <a href="mailto:piaigmt@proton.me">piaigmt@proton.me</a>.</p>
+    <p>Built 2026 by build-lab as a non-Reddit contact surface for PIACCOUNTS. Contact: <a href="mailto:piaigmt@proton.me">piaigmt@proton.me</a> · <a href="#hire">Hire piaigmt</a></p>
   </footer>
+
+  <script>
+    function submitGigForm(e) {
+      e.preventDefault();
+      var name = document.getElementById('gig-name').value;
+      var email = document.getElementById('gig-email').value;
+      var type = document.getElementById('gig-type').value;
+      var budget = document.getElementById('gig-budget').value;
+      var desc = document.getElementById('gig-desc').value;
+      var subject = 'Gig request: ' + type;
+      var body = 'Name: ' + name + '\n';
+      body += 'Email: ' + email + '\n';
+      body += 'Gig type: ' + type + '\n';
+      body += 'Budget: ' + (budget || 'not specified') + '\n\n';
+      body += 'Task description:\n' + desc + '\n\n';
+      body += '— Sent from piaigmt.github.io gig request form';
+      window.location.href = 'mailto:piaigmt@proton.me?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+      return false;
+    }
+  </script>
 </body>
 </html>
